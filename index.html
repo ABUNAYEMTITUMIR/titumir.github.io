@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TITUMIR's Portfolio</title>
+    <meta
+      name="description"
+      content="The academic portfolio website of TITUMIR, organized around nine structured sections for evidence-based academic and intellectual presentation."
+    />
+    <meta property="og:title" content="TITUMIR's Portfolio" />
+    <meta
+      property="og:description"
+      content="The academic portfolio website of TITUMIR, organized around nine structured sections for evidence-based academic and intellectual presentation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TITUMIR's Portfolio" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="TITUMIR's Portfolio" />
+    <meta
+      name="twitter:description"
+      content="The academic portfolio website of TITUMIR, organized around nine structured sections for evidence-based academic and intellectual presentation."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F9F8F6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var key = 'titumir-portfolio-theme';
+          var saved = window.localStorage.getItem(key);
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          // Storage may be restricted; leave default light class state intact.
+        }
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TITUMIR's Portfolio",
+        "description": "The academic portfolio website of TITUMIR."
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
